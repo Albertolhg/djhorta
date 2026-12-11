@@ -312,7 +312,7 @@ a{color:inherit}
   var SC={dia:'1d4434',noite:'de7035'};
   function players(t){
     document.querySelectorAll('iframe[data-sc]').forEach(function(f){
-      f.src='https://w.soundcloud.com/player/?url='+f.getAttribute('data-sc')+'&color=%23'+SC[t]+'&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false';
+      f.src='https://w.soundcloud.com/player/?url='+f.getAttribute('data-sc')+'&color=%23'+SC[t]+'&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual='+(t==='noite');
     });
   }
   function aplica(t){
