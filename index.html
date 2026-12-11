@@ -147,20 +147,19 @@ a{color:inherit}
   .pk-bio__photo{width:100%;aspect-ratio:1/1}
 }
 @media(max-width:500px){.hr-videos{grid-template-columns:1fr}}
-/* ===== Linhas laterais (só telas largas) =====
-   Mesmo traço dos reflexos do sol na capa: 4px de altura, pontas redondas, passo de 16px,
-   em grupos que encurtam. Fortes na borda da tela, somem em direção ao conteúdo. */
+/* ===== Doodles laterais (só telas largas) =====
+   Arte de linhas original (img/doodles.svg) usada como máscara: a cor vem do tema
+   (verde no Dia, laranja na Noite). Forte na borda da tela, some em direção ao conteúdo. */
 .pk-side{display:none}
 @media(min-width:1100px){
-  .pk-side{display:block;position:fixed;top:0;bottom:0;width:calc((100vw - 820px)/2 - 40px);pointer-events:none;z-index:0;overflow:hidden;
-    -webkit-mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.6) 40%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);
-    -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.6) 40%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+  .pk-side{display:block;position:fixed;top:0;bottom:0;width:calc((100vw - 820px)/2 - 32px);pointer-events:none;z-index:0;background:var(--accent);
+    -webkit-mask-image:url(img/doodles.svg),linear-gradient(to right,#000 0%,rgba(0,0,0,.75) 30%,transparent 100%);
+            mask-image:url(img/doodles.svg),linear-gradient(to right,#000 0%,rgba(0,0,0,.75) 30%,transparent 100%);
+    -webkit-mask-size:360px 1440px,100% 100%;mask-size:360px 1440px,100% 100%;
+    -webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
+    -webkit-mask-composite:source-in;mask-composite:intersect}
   .pk-side--l{left:0}
-  .pk-side--r{right:0;transform:scaleX(-1)}
-  .pk-side i{position:absolute;left:-2px;height:4px;border-radius:var(--radius-pill);background:linear-gradient(to right,var(--c),transparent);opacity:var(--o,1)}
-  .pk-side .c1{--c:var(--accent)}
-  .pk-side .c2{--c:var(--accent-2)}
-  .pk-side .c3{--c:var(--taupe)}
+  .pk-side--r{right:0;transform:scaleX(-1);-webkit-mask-position:0 -620px,0 0;mask-position:0 -620px,0 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -324,30 +323,6 @@ a{color:inherit}
     aplica(atual); players(atual);
     try{localStorage.setItem('horta-tema',atual)}catch(e){}
   });
-  /* Linhas laterais: grupos que encurtam, como o reflexo do sol na capa.
-     Sorteio com semente fixa: o desenho é sempre o mesmo. */
-  function linhas(el,semente){
-    var w=el.clientWidth,h=el.clientHeight; if(!w) return;
-    var x=semente; function r(){x=(x*16807)%2147483647;return x/2147483647}
-    var out=[],y=8,PASSO=16;
-    while(y<h){
-      if(r()<.28){y+=PASSO*(1+Math.floor(r()*2));continue}      /* respiro */
-      var n=2+Math.floor(r()*4), L=w*(.5+r()*.5), c='c'+(1+Math.floor(r()*3)), o=(.55+r()*.45).toFixed(2);
-      for(var k=0;k<n&&y<h;k++){
-        var len=Math.max(24,L*(1-k/n));
-        out.push('<i class="'+c+'" style="top:'+y+'px;width:'+Math.round(len)+'px;--o:'+o+'"></i>');
-        y+=PASSO;
-      }
-      y+=PASSO;
-    }
-    el.innerHTML=out.join('');
-  }
-  function desenha(){
-    linhas(document.querySelector('.pk-side--l'),20261211);
-    linhas(document.querySelector('.pk-side--r'),777);
-  }
-  desenha();
-  var t; addEventListener('resize',function(){clearTimeout(t);t=setTimeout(desenha,150)});
   /* Vídeos: a capa some e o vídeo toca */
   document.querySelectorAll('.hr-video__media').forEach(function(m){
     var v=m.querySelector('video');
