@@ -141,8 +141,9 @@ a{color:inherit}
 /* ===== Celular ===== */
 @media(max-width:640px){
   .cover{grid-template-columns:1fr}
-  .cover-text{padding:var(--space-5)}
-  .cover-art{order:-1;min-height:0}
+  .cover-text{padding:var(--space-6) var(--space-5);align-items:center;text-align:center}
+  .cover-art,.cover-tag{display:none}
+  .cover-cta{justify-content:center}
   .pk-bio{grid-template-columns:1fr}
   .pk-bio__photo{width:100%;aspect-ratio:1/1}
 }
