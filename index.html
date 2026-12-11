@@ -160,6 +160,10 @@ a{color:inherit}
     -webkit-mask-composite:source-in;mask-composite:intersect}
   .pk-side--l{left:0}
   .pk-side--r{right:0;transform:scaleX(-1);-webkit-mask-position:0 -620px,0 0;mask-position:0 -620px,0 0}
+  /* Dia: mais discreto — verde suave e some mais cedo em direção ao centro */
+  [data-theme="dia"] .pk-side{background:var(--accent);opacity:.42;
+    -webkit-mask-image:url(img/doodles.svg),linear-gradient(to right,#000 0%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.12) 55%,transparent 80%);
+            mask-image:url(img/doodles.svg),linear-gradient(to right,#000 0%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.12) 55%,transparent 80%)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
